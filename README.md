@@ -39,6 +39,9 @@ bunx wrangler deploy --config .output/wrangler.json
 | `next.config.ts`, its redirects | `hamur.config.ts`, `routeRules` |
 | `app/[lang]/layout.tsx`, `app/provider.tsx` | `app/app.tsx`, `app/components/provider.tsx` |
 | `proxy.ts`, which hides the default language | two routes of one page: `pages/docs` and `pages/[lang=locale]/docs` |
+| `(landing)/page.tsx`, a tree of server components | `build/landing`, drawn by `pages/index.tsx` with the components of `app/landing` |
+| `index.md/route.tsx`, `renderRoute()` | `.data/public/index.md`, a public file that the build writes |
+| CSS modules | plain CSS with prefixed names and a map of them, `app/landing/ui/stage.classes.ts` |
 | `docs/layout.tsx`, which reads the page tree | `app/layouts/docs.tsx`, its data from `docs.load.ts` |
 | `docs/[[...slug]]/page.tsx`, `generateMetadata` | `[[...slug]].tsx`, with `load` and `head` in `[[...slug]].load.ts` |
 | `generateStaticParams` | the `prerender:routes` hook in `modules/docs.ts` |
@@ -63,7 +66,8 @@ bunx wrangler deploy --config .output/wrangler.json
 - Page feedback is not sent anywhere, and the form says so.
 - The AI chat calls no model and answers that it is off. The MCP server has the tools to list, read and search pages.
 - `/api/proxy` of the OpenAPI playground only sends requests over https to the two servers in `scalar.yaml`, without cookies and redirects.
-- Images are served as they are, without resizing.
+- Images are served as they are, without resizing. The screenshots of the showcase are stored as WebP, at most 960 px wide.
+- The contributors on the landing page are a list in `content/contributors.json`, not a call to GitHub.
 
 ## Where the files come from
 
@@ -72,6 +76,7 @@ Content, components and styles come from `apps/docs` of [fuma-nama/fumadocs](htt
 | Here | There |
 |---|---|
 | `examples/docs` | `apps/docs` |
+| `app/landing`, `build/landing`, `content/landing` | `apps/docs/app/[lang]/(landing)` |
 | `examples/*`, the others | `examples/*` |
 | `content/last-modified.json` | the dates of the Git history |
 

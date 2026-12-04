@@ -13,6 +13,7 @@ import dates from "../content/last-modified.json"
 import { asyncapi } from "./asyncapi"
 import { getPageComponents } from "./components"
 import { graphql } from "./graphql"
+import { writeLanding } from "./landing"
 import { docsLlms } from "./llms"
 import { openapi } from "./openapi"
 import * as previews from "./previews"
@@ -91,6 +92,7 @@ async function compile(page: Page): Promise<PageData> {
 }
 
 await rm(out, { recursive: true, force: true })
+await rm(".data/public", { recursive: true, force: true })
 await mkdir(out, { recursive: true })
 
 for (const language of i18n.languages) {
@@ -126,7 +128,10 @@ const indexes = (await search.export()) as ExportedData
 if (indexes.type === "i18n")
   for (const language in indexes.raw) await write(`${language}/search.json`, indexes.raw[language])
 
+await writeLanding(out)
+
 const storyFiles = [
+  "content/landing/planet/planet.story.tsx",
   "content/docs/ui/layouts/layouts.story.tsx",
   "content/docs/(framework)/[framework]/integrations/story/client.story.tsx",
 ]

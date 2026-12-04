@@ -20,6 +20,12 @@ export default defineConfig({
     families: [
       { name: "Geist", provider: "google", weights: ["100 900"], preload: true },
       { name: "JetBrains Mono", provider: "google", weights: ["100 800"], preload: true },
+      {
+        name: "Noto Serif Display",
+        provider: "google",
+        weights: [600],
+        styles: ["normal", "italic"],
+      },
     ],
   },
   routeRules: {

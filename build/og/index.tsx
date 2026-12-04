@@ -262,18 +262,27 @@ async function generate(page: Page, fonts: RenderOptions["fonts"]) {
   )
 }
 
+function getFonts(locale: string | undefined) {
+  let loaded = fonts.get(locale)
+  if (!loaded) {
+    loaded = loadFonts(locale)
+    fonts.set(locale, loaded)
+  }
+  return loaded
+}
+
+/** the markup of the Open Graph image of a page */
+export async function imageCard(page: Page) {
+  return generate(page, await getFonts(page.locale))
+}
+
 /** the Open Graph image of a page */
 export async function renderImage(page: Page): Promise<Uint8Array> {
-  let loaded = fonts.get(page.locale)
-  if (!loaded) {
-    loaded = loadFonts(page.locale)
-    fonts.set(page.locale, loaded)
-  }
-  return render(await generate(page, await loaded), {
+  return render(await imageCard(page), {
     width: sheet.width * 2,
     height: sheet.height * 2,
     devicePixelRatio: 2,
     format: "webp",
-    fonts: await loaded,
+    fonts: await getFonts(page.locale),
   })
 }

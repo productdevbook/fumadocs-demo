@@ -1,4 +1,4 @@
-import { mkdir, rm } from "node:fs/promises"
+import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import { exportEpub } from "fumadocs-epub"
 import { getImageUrl, siteUrl } from "#app/lib/site.ts"
@@ -44,7 +44,6 @@ ${urls.join("\n")}
 
 /** the route handlers of the original with one answer, as files */
 export async function writePublicFiles(lastModified: Record<string, string>) {
-  await rm(out, { recursive: true, force: true })
   await mkdir(out, { recursive: true })
 
   let started = performance.now()

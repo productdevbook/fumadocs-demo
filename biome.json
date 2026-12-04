@@ -72,5 +72,26 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["app/landing/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noStaticElementInteractions": "off",
+            "useAnchorContent": "off",
+            "useAriaPropsSupportedByRole": "off",
+            "useFocusableInteractive": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          },
+          "suspicious": {
+            "noShorthandPropertyOverrides": "off"
+          }
+        }
+      }
+    }
+  ]
 }

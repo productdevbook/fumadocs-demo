@@ -1,0 +1,27 @@
+import "./material.css"
+
+export default {
+  boss: "material-boss",
+  fader: "material-fader",
+  thumb: "material-thumb",
+  switch: "material-switch",
+  cap: "material-cap",
+  body: "material-body",
+  glass: "material-glass",
+  slot: "material-slot",
+  lip: "material-lip",
+  hole: "material-hole",
+  engrave: "material-engrave",
+  key: "material-key",
+  pill: "material-pill",
+  knob: "material-knob",
+  knobCap: "material-knobCap",
+  collar: "material-collar",
+  dial: "material-dial",
+  encoderCollar: "material-encoderCollar",
+  encoder: "material-encoder",
+  led: "material-led",
+  lens: "material-lens",
+  light: "material-light",
+  glint: "material-glint",
+}
