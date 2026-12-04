@@ -3,6 +3,7 @@ import { getPage } from "#server"
 import type { PageData } from "./content.ts"
 import { i18n } from "./i18n.ts"
 import { languageOf } from "./params.ts"
+import { getImageUrl, siteUrl } from "./site.ts"
 
 const original = "https://www.fumadocs.dev"
 
@@ -18,7 +19,7 @@ export function loadPage(params: Params) {
 /** canonical URLs are those of the original page */
 export function pageHead(page: PageData): HeadInput {
   const description = page.description ?? "The library for building documentation sites"
-  const image = `${original}/og${page.url}/image.webp`
+  const image = siteUrl + getImageUrl(page.url)
 
   return {
     title: page.title,

@@ -73,6 +73,23 @@ function search({ document, pages }: Index, query: string, tag?: string[], limit
   return results
 }
 
+/** search the pages of a language */
+export async function searchPages(
+  event: HamurEvent,
+  language: string,
+  query: string,
+  tag?: string[],
+  limit?: number,
+): Promise<SortedResult[]> {
+  // a promise would belong to the request that made it, a Worker never settles it once that request is gone
+  let index = indexes.get(language)
+  if (!index) {
+    index = await loadIndex(event, language)
+    indexes.set(language, index)
+  }
+  return search(index, query, tag, limit)
+}
+
 export const searchDocs = defineHandler({
   route: "/api/search",
   method: "GET",
@@ -83,15 +100,15 @@ export const searchDocs = defineHandler({
     const language = params.get("locale") ?? i18n.defaultLanguage
     if (!query || !i18n.languages.some((item) => item === language)) return Response.json([])
 
-    // a promise would belong to the request that made it, a Worker never settles it once that request is gone
-    let index = indexes.get(language)
-    if (!index) {
-      index = await loadIndex(event, language)
-      indexes.set(language, index)
-    }
     const limit = Number(params.get("limit") ?? 60)
     return Response.json(
-      search(index, query, params.get("tag")?.split(","), Number.isInteger(limit) ? limit : 60),
+      await searchPages(
+        event,
+        language,
+        query,
+        params.get("tag")?.split(","),
+        Number.isInteger(limit) ? limit : 60,
+      ),
     )
   },
 })

@@ -11,6 +11,14 @@ export default defineModule({
       transform: (code) => code.replaceAll("\\'", "\\27 "),
     })
     addTransform({
+      name: "css-breakpoints",
+      target: "client",
+      filter: { id: /\/global\.css$/ },
+      // Bun writes it as `max-width: calc(80rem - .001px)`, which browsers round: a 1280px frame would match both sides
+      transform: (code) =>
+        code.replace(/@media \(width < ([\w.]+)\)(?=\s*\{)/g, "@media not all and (min-width: $1)"),
+    })
+    addTransform({
       name: "wasm-module",
       target: "server",
       filter: { id: /@pierre\/highlights\/dist\/workerd\.js$/ },

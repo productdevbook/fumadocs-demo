@@ -14,7 +14,7 @@ This is not the official site: read the docs at [fumadocs.dev](https://www.fumad
 
 ## How it works
 
-Hamur has no React Server Components, and a Worker has no file system. So `build/` renders every docs page once, server components included, and writes the result as data to `.data/docs`: 1359 pages in about 11 seconds. What only runs in the browser stays a reference to a component of `app/components/registry.ts`, and `app/components/content.tsx` turns the data back into React elements. The build then prerenders the pages from that data. The search index is written the same way and loaded by `/api/search`.
+Hamur has no React Server Components, and a Worker has no file system. So `build/` renders every docs page once, server components included, and writes the result as data to `.data/docs`: 1359 pages in about 11 seconds. What only runs in the browser stays a reference to a component of `app/components/registry.ts`, and `app/components/content.tsx` turns the data back into React elements. The build then prerenders the pages from that data. The search index is written the same way and loaded by `/api/search`. The Markdown versions, the `llms.txt` files, the Open Graph images, the EPUB and the sitemap are files that `build/public.ts` writes.
 
 ## Run
 
@@ -46,6 +46,10 @@ bunx wrangler deploy --config .output/wrangler.json
 | `'use client'` components in MDX | `app/components/registry.ts` |
 | `fumadocs-mdx/next` | `fumadocs-mdx/bun`, in `build/preload.ts` |
 | `app/api/search/route.ts` | `server/search.ts` |
+| `proxy.ts`, which answers with Markdown | `server/markdown.ts`, a stage of the server's `pipeline()` |
+| `llms.txt`, `llms.mdx`, `og`, `export/epub`, `sitemap.ts` | `build/public.ts`, written at build time |
+| `app/api/mcp/route.ts` | `server/mcp.ts`, the `mcp` key of a handler |
+| `app/[lang]/story` | `app/pages/story` |
 | `next/font/google` | `@hamur/fonts` |
 | `next/image`, image imports | `app/components/image.tsx`, `import image from "./image.png?meta"` |
 | `next/dynamic` | `app/lib/dynamic.tsx` |
@@ -57,6 +61,8 @@ bunx wrangler deploy --config .output/wrangler.json
 
 - A banner says that this is a demo.
 - Page feedback is not sent anywhere, and the form says so.
+- The AI chat calls no model and answers that it is off. The MCP server has the tools to list, read and search pages.
+- `/api/proxy` of the OpenAPI playground only sends requests over https to the two servers in `scalar.yaml`, without cookies and redirects.
 - Images are served as they are, without resizing.
 
 ## Where the files come from

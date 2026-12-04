@@ -13,11 +13,14 @@ import dates from "../content/last-modified.json"
 import { asyncapi } from "./asyncapi"
 import { getPageComponents } from "./components"
 import { graphql } from "./graphql"
+import { docsLlms } from "./llms"
 import { openapi } from "./openapi"
 import * as previews from "./previews"
+import { writePublicFiles } from "./public"
 import { search } from "./search"
 import { name, serialize } from "./serialize"
 import { type Page, source } from "./source"
+import { storyDemo } from "./story-demo"
 
 /** the dates of the original repository, its history is not part of this one */
 const lastModified: Record<string, string> = dates
@@ -148,5 +151,10 @@ for (const id of Object.keys(await asyncapi.getSchemas()))
 for (const id of Object.keys(await graphql.getSchemas()))
   await write(`schemas/graphql/${id}.graphql`, (await graphql.getSchema(id)).sdl)
 
+await write("story-demo.json", await serialize(storyDemo, "story demo"))
+await write("pages.txt", await docsLlms.index(i18n.defaultLanguage))
+
 console.log(`${pages.length} docs pages in ${((performance.now() - started) / 1000).toFixed(1)} s`)
+
+await writePublicFiles(lastModified)
 process.exit(0)

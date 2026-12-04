@@ -10,6 +10,8 @@ const data = path.join(root, ".data")
 async function compile() {
   const child = Bun.spawn(["bun", "--preload", "./build/preload.ts", "build/index.tsx"], {
     cwd: root,
+    // React warns about the hooks of components that have no Markdown
+    env: { ...process.env, NODE_ENV: "production" },
     stdio: ["ignore", "inherit", "inherit"],
   })
   if ((await child.exited) !== 0) throw new Error("the docs did not compile, see above")
@@ -22,6 +24,8 @@ export default defineModule({
 
     mkdirSync(path.join(data, "docs"), { recursive: true })
     addPublicAssets({ dir: path.join(data, "docs"), baseURL: "/_docs/" })
+    mkdirSync(path.join(data, "public"), { recursive: true })
+    addPublicAssets({ dir: path.join(data, "public") })
     addTransform({
       name: "story-controls",
       filter: { id: /\.story\.tsx$/ },
@@ -40,6 +44,8 @@ export default defineModule({
         path.join(data, "docs/routes.json"),
       ).json()
       for (const language of i18n.languages) for (const url of pages[language]) routes.add(url)
+      for (const name of ["docs", "notebook", "spacious", "flux", "glass", "home"])
+        routes.add(`/story/${name}`)
     })
   },
 })

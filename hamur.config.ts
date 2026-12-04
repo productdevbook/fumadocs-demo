@@ -2,6 +2,7 @@ import fonts from "@hamur/fonts"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
 import { defaultFramework, frameworks } from "#app/lib/framework.ts"
+import { siteUrl } from "#app/lib/site.ts"
 import { frameworkPages } from "./build/remark-framework-links.ts"
 import compat from "./modules/compat.ts"
 import docs from "./modules/docs.ts"
@@ -12,7 +13,7 @@ const storyInstallation = {
 
 export default defineConfig({
   framework: "react",
-  site: { url: "https://fumadocs.hamur.dev", name: "Fumadocs on Hamur", env: "production" },
+  site: { url: siteUrl, name: "Fumadocs on Hamur", env: "production" },
   modules: [docs, tailwind, compat, fonts],
   fonts: {
     defaults: { subsets: ["latin"] },
@@ -46,8 +47,30 @@ export default defineConfig({
       [...frameworkPages].flatMap((page) => [
         [`/docs/${page}`, { redirect: `/docs/${defaultFramework}/${page}` }],
         [`/docs/${page}/**`, { redirect: `/docs/${defaultFramework}/${page}/**` }],
+        [`/docs/${page}.md`, { redirect: `/docs/${defaultFramework}/${page}.md` }],
       ]),
     ),
+    "/export/epub": {
+      headers: {
+        "content-type": "application/epub+zip",
+        "content-disposition": 'attachment; filename="fumadocs-docs.epub"',
+      },
+    },
+    "/api/proxy": { rateLimit: { limit: 30, window: 60 } },
+  },
+  experimental: { mcp: true },
+  cloudflare: {
+    // a page has two representations, `server/markdown.ts` selects one by the `Accept` header
+    runWorkerFirst: [
+      "/",
+      "/showcase",
+      "/docs",
+      "/docs/*",
+      "/*/docs",
+      "/*/docs/*",
+      "!/*.md",
+      "!/*.txt",
+    ],
   },
   $env: {
     cloudflare: {
