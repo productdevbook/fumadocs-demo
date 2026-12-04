@@ -1,3 +1,4 @@
+import { useHead } from "@hamur/adapter-react"
 import type { Document } from "fumadocs-openapi"
 import type { PageMeta } from "hamur/app"
 import { field, path } from "#app/landing/generate/demo.ts"
@@ -19,5 +20,6 @@ Reflect.deleteProperty(
 
 /** Generate's screen on the landing */
 export default function Page() {
+  useHead({ title: "Fumadocs", titleTemplate: "%s" })
   return <Frame before={before as Document} after={spec as Document} />
 }
