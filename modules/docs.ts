@@ -21,7 +21,9 @@ export default defineModule({
     const hamur = useHamur()
 
     mkdirSync(path.join(data, "docs"), { recursive: true })
+    mkdirSync(path.join(data, "landing"), { recursive: true })
     addPublicAssets({ dir: path.join(data, "docs"), baseURL: "/_docs/" })
+    addPublicAssets({ dir: path.join(data, "landing"), baseURL: "/" })
     addTransform({
       name: "story-controls",
       filter: { id: /\.story\.tsx$/ },

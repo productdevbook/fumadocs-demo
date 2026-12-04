@@ -1,0 +1,221 @@
+/* where the set draws the machine in either frame: the middle of its front wall's top edge, the face
+   up, in the machine's millimetres; `--n` is the millimetre as a number */
+.scene-mount {
+  --n: var(--wmm);
+  --mm: calc(var(--n) * 1px);
+  --travel: calc(var(--mm) * 34);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(
+      calc(var(--wx) * 1px),
+      calc(var(--floor) - var(--depth) * var(--mm)),
+      calc(var(--wz) * 1px)
+    )
+    rotateY(calc(var(--wturn) * 1deg)) rotateX(90deg);
+}
+
+@container (width < 480px) {
+  .scene-mount {
+    --n: var(--tmm);
+    transform: translate3d(
+        calc(var(--tx) * 1px),
+        calc(var(--floor) - var(--depth) * var(--mm)),
+        calc(var(--tz) * 1px)
+      )
+      rotateY(calc(var(--tturn) * 1deg)) rotateX(90deg);
+  }
+}
+
+/* white stock in either edition, as the set's key lights it; a face the key misses takes the front
+   wall's shade, and what lies in the wall's or the machine's shadow the shade the set measures there */
+.scene-mount {
+  --stock: #f6f5f1;
+  --unlit: 0.46;
+  --card-shade: 0.59;
+  --floor-shade: 0.62;
+}
+
+.dark .scene-mount {
+  --unlit: 0.8;
+  --card-shade: 0.84;
+  --floor-shade: 0.95;
+}
+
+.scene-stock {
+  background-color: var(--stock);
+  backface-visibility: hidden;
+}
+
+/* its rounded arris catches the key as the face does */
+.scene-edge {
+  --a: calc(var(--dark) * var(--unlit));
+  background-image: linear-gradient(
+    var(--side),
+    transparent,
+    rgb(var(--shade) / var(--a)) calc(var(--mm) * 0.7),
+    rgb(var(--shade) / calc(var(--a) + 0.06))
+  );
+}
+
+/* the key falling off toward the camera, and its top lit edge, as the hero's body catches the key
+   on its rim */
+.scene-face {
+  background-image: linear-gradient(transparent, rgb(var(--shade) / 0.1));
+  box-shadow:
+    inset calc(0.25 * var(--mm)) calc(0.25 * var(--mm)) calc(0.3 * var(--mm)) rgb(255 255 255 / 0.7),
+    inset calc(-0.2 * var(--mm)) calc(-0.2 * var(--mm)) calc(0.35 * var(--mm))
+    rgb(var(--shade) / 0.18);
+}
+
+/* the docs' light theme, printed on the stock, drawn at the size the card's millimetre gives */
+.scene-page {
+  --color-fd-foreground: #191917;
+  --color-fd-card-foreground: #191917;
+  --color-fd-muted-foreground: #5f5e59;
+  --color-fd-border: #dcdad4;
+  --color-fd-card: #ebeae5;
+  --color-fd-muted: #e8e7e2;
+  --color-fd-secondary: #ebeae5;
+  --color-fd-primary: #6e4a00;
+  --color-fd-info: #191917;
+  color: var(--color-fd-foreground);
+  transform-origin: 0 0;
+  scale: calc(var(--n) / var(--print));
+}
+
+/* what lies in the wall's or the machine's shadow takes the floor's shade, its edge as soft as the
+   sun is broad */
+.scene-shade {
+  background: linear-gradient(
+    rgb(var(--shade) / var(--card-shade)) calc(100% - var(--edge)),
+    transparent
+  );
+}
+
+.scene-cast {
+  background: rgb(var(--shade) / var(--floor-shade));
+}
+
+.scene-lee {
+  mask-image: linear-gradient(transparent var(--from), #000 var(--to));
+}
+
+/* the connector's contacts, ribs of the stock pressed into its face */
+.scene-contacts {
+  position: absolute;
+  inset: calc(var(--mm) * 2) calc(var(--mm) * 3) 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--shade) / 0.16) 0 calc(var(--mm) * 1.2),
+    transparent 0 calc(var(--mm) * 2.54)
+  );
+}
+
+/* the hint lies on the face, which the camera sees foreshortened: drawn heavier to keep its line */
+.scene-mount .scene-hint::before {
+  border-width: calc(var(--mm) * 0.5);
+}
+
+.scene-led {
+  background: radial-gradient(
+    closest-side,
+    white 8%,
+    var(--lit) 20%,
+    color-mix(in srgb, var(--lit) 55%, transparent) 26%,
+    color-mix(in srgb, var(--lit) 14%, transparent) 55%,
+    transparent
+  );
+}
+
+/* the card goes in to a millimetre short of its seat, then the slot takes it; the wall's shadow on
+   it stays where the wall is */
+@keyframes scene-slide {
+  from {
+    translate: 0 var(--travel);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+
+  86% {
+    translate: 0 calc(var(--mm) * 1.2);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes scene-still {
+  from {
+    translate: 0 calc(var(--travel) * -1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+
+  86% {
+    translate: 0 calc(var(--mm) * -1.2);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+/* the connector's part in the slot isn't drawn: given both ends, which Chromium composites */
+@keyframes scene-plug {
+  from {
+    clip-path: inset(calc(var(--length) - var(--travel)) 0 0 0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+
+  86% {
+    clip-path: inset(calc(var(--length) - var(--mm) * 1.2) 0 0 0);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+  }
+
+  to {
+    clip-path: inset(var(--length) 0 0 0);
+  }
+}
+
+.scene-tongue {
+  clip-path: inset(var(--length) 0 0 0);
+}
+
+@keyframes scene-on {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-stage][data-armed] .scene-slide {
+    animation: scene-slide 860ms backwards paused;
+  }
+
+  [data-stage][data-armed] .scene-still {
+    animation: scene-still 860ms backwards paused;
+  }
+
+  [data-stage][data-armed] .scene-tongue {
+    animation: scene-plug 860ms backwards paused;
+  }
+
+  [data-stage][data-armed] .scene-led {
+    animation: scene-on 140ms ease-out 860ms backwards paused;
+  }
+
+  [data-stage][data-armed] .scene-line {
+    animation: scene-on 120ms ease-out calc(var(--at) * 40ms) backwards paused;
+  }
+
+  [data-stage][data-seen] :is(.scene-slide, .scene-still, .scene-tongue, .scene-led, .scene-line) {
+    animation-play-state: running;
+  }
+}

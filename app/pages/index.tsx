@@ -1,10 +1,12 @@
-import { useHead } from "@hamur/adapter-react"
+import { useData } from "@hamur/adapter-react"
 import type { PageMeta } from "hamur/app"
-import { Placeholder } from "#app/components/placeholder.tsx"
+import { toNode } from "#app/components/content.tsx"
+import { components } from "#app/landing/components.ts"
+import "katex/dist/katex.min.css"
 
-export const meta = { layout: "home", rules: { prerender: true } } satisfies PageMeta
+export const meta = { layout: "landing", rules: { prerender: true } } satisfies PageMeta
 
 export default function Page() {
-  useHead({ title: "Fumadocs" })
-  return <Placeholder title="Fumadocs" href="/" />
+  const { body } = useData<{ body: unknown }>()
+  return toNode(body, components)
 }
