@@ -11,6 +11,8 @@ import { story } from "../content/docs/(framework)/[framework]/integrations/stor
 import * as layouts from "../content/docs/ui/layouts/layouts.story"
 import dates from "../content/last-modified.json"
 import { asyncapi } from "./asyncapi"
+import { writeBlog } from "./blog-pages"
+import { writeChangelog } from "./changelog-pages"
 import { getPageComponents } from "./components"
 import { graphql } from "./graphql"
 import { writeLanding } from "./landing"
@@ -158,6 +160,11 @@ for (const id of Object.keys(await graphql.getSchemas()))
 
 await write("story-demo.json", await serialize(storyDemo, "story demo"))
 await write("pages.txt", await docsLlms.index(i18n.defaultLanguage))
+await write("home-routes.json", [
+  ...(await writeBlog(out)),
+  "/blog/test",
+  ...(await writeChangelog(out)),
+])
 
 console.log(`${pages.length} docs pages in ${((performance.now() - started) / 1000).toFixed(1)} s`)
 

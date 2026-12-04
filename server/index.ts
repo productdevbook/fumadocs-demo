@@ -10,6 +10,7 @@ import {
 import { defineServer } from "hamur/server"
 import { markdown } from "./markdown.ts"
 
+export { blogFeed, getBlog, getBlogPost, getBlogTag, getBlogTest, getChangelog } from "./blog.ts"
 export { chat } from "./chat.ts"
 export { getPage, getSchema, getTree } from "./docs.ts"
 export { graphql } from "./graphql.ts"

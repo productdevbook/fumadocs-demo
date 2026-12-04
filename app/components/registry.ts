@@ -15,6 +15,7 @@ import * as page from "../../content/docs/ui/layouts/toc-style"
 import { WidthTrigger } from "../../content/docs/ui/width-trigger"
 // @ts-expect-error -- the icon of AsyncAPI pages in the sidebar, the package does not export it
 import { DirectionIcon } from "../../node_modules/@fumadocs/asyncapi/dist/ui/components/direction.js"
+import { blogFigures } from "./blog/figures"
 import { CopyButton } from "./copy-button"
 import { DynamicCodeBlock, GraphView } from "./preview/lazy"
 import { stories } from "./stories"
@@ -36,6 +37,7 @@ export const components: Record<string, unknown> = {
   ...page,
   ...hoverCard,
   ...stories,
+  ...blogFigures,
   InlineTOC,
   TypeTable,
   Image,

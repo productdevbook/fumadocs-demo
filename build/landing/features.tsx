@@ -19,6 +19,7 @@ import { buildSchema, printType } from "graphql"
 import katex from "katex"
 import { ChevronDown, Languages } from "lucide-react"
 import type { CSSProperties, ReactNode } from "react"
+import { BlogCard } from "#app/components/blog/index.tsx"
 import { copy, integrations } from "#app/landing/content.ts"
 import {
   AsyncAPIPreview,
@@ -33,12 +34,12 @@ import { cn } from "#app/lib/cn.ts"
 import { apiHighlighter } from "#app/lib/highlighter.ts"
 import { i18n } from "#app/lib/i18n.ts"
 import { getPosts } from "../blog"
+import { rss } from "../blog-pages"
 import { graphql } from "../graphql"
 import { Mermaid } from "../mermaid"
 import { imageCard } from "../og"
 import { ServerCodeBlock } from "../server-codeblock"
 import { blogAuthors, blogLoader, source } from "../source"
-import { BlogCard } from "./blog-card"
 import { docsPage, row, url } from "./markdown"
 
 const { title, body } = copy.features
@@ -60,20 +61,6 @@ const tables = defineCollections({
     ],
   },
 })
-
-/** the first lines of the blog's feed */
-const rss = `<channel>
-    <title>Fumadocs Blog</title>
-    <link>https://fumadocs.dev/blog</link>
-    <description></description>
-    <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
-    <generator>https://github.com/jpmonette/feed</generator>
-    <language>en</language>
-    <image>
-        <title>Fumadocs Blog</title>
-        <url>https://fumadocs.dev/banner.png</url>
-        <link>https://fumadocs.dev/blog</link>
-    </image>`
 
 async function loadLanguages() {
   const translations = defineI18n({ languages: ["en", "ja"], defaultLanguage: "en" })
@@ -168,6 +155,10 @@ function asyncapiOperation() {
 
 async function loadFeatures(): Promise<Feature[]> {
   const posts = getPosts(blogLoader.getPages(), blogAuthors)
+  const feed = rss(posts).split("\n")
+  const channel = feed
+    .slice(feed.indexOf("<channel>"))
+    .filter((line) => !/^<lastBuildDate>/.test(line))
   const og = docsPage("/docs/next/integrations/og")
   const Table = tables.entries[0].body
   // from the app's root, like the collection's `dir`
@@ -220,7 +211,7 @@ async function loadFeatures(): Promise<Feature[]> {
       href: docsPage("/docs/next/guides/rss").url,
       preview: (
         <div data-pad=".line:first-child">
-          <ServerCodeBlock code={rss} lang="xml" />
+          <ServerCodeBlock code={channel.slice(0, 12).join("\n")} lang="xml" />
         </div>
       ),
     },

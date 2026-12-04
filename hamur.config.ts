@@ -32,6 +32,7 @@ export default defineConfig({
     // the pages are those of https://www.fumadocs.dev, which search engines should list instead
     "/**": { noindex: true },
     "/en": { redirect: "/" },
+    "/blog/rss.xml": { prerender: true },
     ...Object.fromEntries(
       ["docs", "blog", "showcase", "changelog"].flatMap((page) => [
         [`/en/${page}`, { redirect: `/${page}` }],

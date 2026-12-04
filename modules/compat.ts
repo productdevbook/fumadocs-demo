@@ -19,6 +19,14 @@ export default defineModule({
         code.replace(/@media \(width < ([\w.]+)\)(?=\s*\{)/g, "@media not all and (min-width: $1)"),
     })
     addTransform({
+      name: "css-supports",
+      target: "client",
+      filter: { id: /\/global\.css$/ },
+      // Bun keeps only the first of two equal `@supports` in a rule, as Tailwind writes them for colors with opacity
+      transform: (code) =>
+        code.replace(/@supports \(color: color-mix\(in lab, red, red\)\) \{([^{}]*)\}/g, "$1"),
+    })
+    addTransform({
       name: "wasm-module",
       target: "server",
       filter: { id: /@pierre\/highlights\/dist\/workerd\.js$/ },

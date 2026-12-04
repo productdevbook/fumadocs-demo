@@ -25,7 +25,8 @@
   --color-landing-foreground-200: #a8a866;
 }
 
-.dark {
+/* Bun drops a rule when a later one has the same selector */
+:is(.dark) {
   --color-landing-foreground: #e4e2d0;
   --color-landing-foreground-200: #b7af7e;
 

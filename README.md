@@ -10,11 +10,11 @@
   <a href="https://github.com/fuma-nama/fumadocs/tree/dev/apps/docs"><b>Original</b></a>
 </p>
 
-This is not the official site: read the docs at [fumadocs.dev](https://www.fumadocs.dev). The demo has the same docs pages in English, Japanese and Traditional Chinese, with Twoslash, type tables, live previews, the OpenAPI, AsyncAPI and GraphQL pages and the search of the original. It runs on a Cloudflare Worker. Canonical URLs point to the original, and search engines are asked not to index the demo.
+This is not the official site: read the docs at [fumadocs.dev](https://www.fumadocs.dev). The demo has the landing page, the showcase, the blog, the changelog and the same docs pages in English, Japanese and Traditional Chinese, with Twoslash, type tables, live previews, the OpenAPI, AsyncAPI and GraphQL pages and the search of the original. It runs on a Cloudflare Worker. Canonical URLs point to the original, and search engines are asked not to index the demo.
 
 ## How it works
 
-Hamur has no React Server Components, and a Worker has no file system. So `build/` renders every docs page once, server components included, and writes the result as data to `.data/docs`: 1359 pages in about 11 seconds. What only runs in the browser stays a reference to a component of `app/components/registry.ts`, and `app/components/content.tsx` turns the data back into React elements. The build then prerenders the pages from that data. The search index is written the same way and loaded by `/api/search`. The Markdown versions, the `llms.txt` files, the Open Graph images, the EPUB and the sitemap are files that `build/public.ts` writes.
+Hamur has no React Server Components, and a Worker has no file system. So `build/` renders every docs page once, server components included, and writes the result as data to `.data/docs`: 1359 pages in about 11 seconds. What only runs in the browser stays a reference to a component of `app/components/registry.ts`, and `app/components/content.tsx` turns the data back into React elements. The build then prerenders the pages from that data. The search index is written the same way and loaded by `/api/search`. The landing page, the blog and the changelog are rendered the same way. The Markdown versions, the `llms.txt` files, the Open Graph images, the EPUB and the sitemap are files that `build/public.ts` writes.
 
 ## Run
 
@@ -22,6 +22,7 @@ Hamur has no React Server Components, and a Worker has no file system. So `build
 bun install
 bun run dev          # http://localhost:3000, compiles the docs the first time
 bun run content      # compile the docs again after a change in content/
+bun run changelog    # fetch the releases for the changelog from GitHub
 bun run build && bun run start
 ```
 
@@ -41,6 +42,8 @@ bunx wrangler deploy --config .output/wrangler.json
 | `proxy.ts`, which hides the default language | two routes of one page: `pages/docs` and `pages/[lang=locale]/docs` |
 | `(landing)/page.tsx`, a tree of server components | `build/landing`, drawn by `pages/index.tsx` with the components of `app/landing` |
 | `index.md/route.tsx`, `renderRoute()` | `.data/public/index.md`, a public file that the build writes |
+| `(home)/blog`, `(home)/changelog` | `pages/blog`, `pages/changelog`, their data from `build/blog-pages.tsx` and `build/changelog-pages.tsx` |
+| `blog/rss.xml/route.ts` | `blogFeed` in `server/blog.ts`, prerendered |
 | CSS modules | plain CSS with prefixed names and a map of them, `app/landing/ui/stage.classes.ts` |
 | `docs/layout.tsx`, which reads the page tree | `app/layouts/docs.tsx`, its data from `docs.load.ts` |
 | `docs/[[...slug]]/page.tsx`, `generateMetadata` | `[[...slug]].tsx`, with `load` and `head` in `[[...slug]].load.ts` |
@@ -67,6 +70,7 @@ bunx wrangler deploy --config .output/wrangler.json
 - The AI chat calls no model and answers that it is off. The MCP server has the tools to list, read and search pages.
 - `/api/proxy` of the OpenAPI playground only sends requests over https to the two servers in `scalar.yaml`, without cookies and redirects.
 - Images are served as they are, without resizing. The screenshots of the showcase are stored as WebP, at most 960 px wide.
+- The changelog is a snapshot of the newest 1000 releases, `content/changelog.json`, not a call to GitHub.
 - The contributors on the landing page are a list in `content/contributors.json`, not a call to GitHub.
 
 ## Where the files come from

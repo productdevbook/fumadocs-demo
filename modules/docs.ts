@@ -46,6 +46,8 @@ export default defineModule({
       for (const language of i18n.languages) for (const url of pages[language]) routes.add(url)
       for (const name of ["docs", "notebook", "spacious", "flux", "glass", "home"])
         routes.add(`/story/${name}`)
+      const home: string[] = await Bun.file(path.join(data, "docs/home-routes.json")).json()
+      for (const url of home) routes.add(url)
     })
   },
 })

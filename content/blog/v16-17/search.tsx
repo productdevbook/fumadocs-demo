@@ -1,7 +1,7 @@
 'use client';
 import type { CSSProperties, ReactNode } from 'react';
 import { Search } from 'lucide-react';
-import { cn } from '@/lib/cn';
+import { cn } from '#app/lib/cn.ts';
 import { Figure, Scenes, enter, useSteps } from './figure';
 
 const header = ['Option', 'Default'];

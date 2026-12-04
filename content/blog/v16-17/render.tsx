@@ -1,6 +1,6 @@
 'use client';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/cn';
+import { cn } from '#app/lib/cn.ts';
 import { Figure, Lines, Panel, Scenes, enter, useSteps } from './figure';
 
 interface Element {
