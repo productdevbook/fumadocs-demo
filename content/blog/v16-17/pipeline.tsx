@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn';
+import { cn } from '#app/lib/cn.ts';
 import { Figure, type Line, Lines, Panel, Scenes, enter, useSteps } from './figure';
 
 /** Markdown from the edits of plugins, in the colors of diffs */

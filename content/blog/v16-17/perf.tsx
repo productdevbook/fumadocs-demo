@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useState } from 'react';
-import { cn } from '@/lib/cn';
+import { cn } from '#app/lib/cn.ts';
 import { Figure, ease } from './figure';
 
 const sizes = ['0.5 MB', '2 MB', '5 MB'];

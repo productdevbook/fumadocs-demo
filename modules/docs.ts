@@ -40,6 +40,8 @@ export default defineModule({
         path.join(data, "docs/routes.json"),
       ).json()
       for (const language of i18n.languages) for (const url of pages[language]) routes.add(url)
+      const home: string[] = await Bun.file(path.join(data, "docs/home-routes.json")).json()
+      for (const url of home) routes.add(url)
     })
   },
 })

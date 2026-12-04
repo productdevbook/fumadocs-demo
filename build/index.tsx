@@ -11,6 +11,8 @@ import { story } from "../content/docs/(framework)/[framework]/integrations/stor
 import * as layouts from "../content/docs/ui/layouts/layouts.story"
 import dates from "../content/last-modified.json"
 import { asyncapi } from "./asyncapi"
+import { writeBlog } from "./blog-pages"
+import { writeChangelog } from "./changelog-pages"
 import { getPageComponents } from "./components"
 import { graphql } from "./graphql"
 import { openapi } from "./openapi"
@@ -147,6 +149,12 @@ for (const id of Object.keys(await asyncapi.getSchemas()))
   await write(`schemas/asyncapi/${id}.json`, (await asyncapi.getSchema(id)).bundled)
 for (const id of Object.keys(await graphql.getSchemas()))
   await write(`schemas/graphql/${id}.graphql`, (await graphql.getSchema(id)).sdl)
+
+await write("home-routes.json", [
+  ...(await writeBlog(out)),
+  "/blog/test",
+  ...(await writeChangelog(out)),
+])
 
 console.log(`${pages.length} docs pages in ${((performance.now() - started) / 1000).toFixed(1)} s`)
 process.exit(0)

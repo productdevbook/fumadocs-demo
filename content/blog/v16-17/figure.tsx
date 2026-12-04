@@ -1,6 +1,6 @@
 'use client';
 import { type CSSProperties, type ReactNode, useState } from 'react';
-import { cn } from '@/lib/cn';
+import { cn } from '#app/lib/cn.ts';
 
 export const ease = 'ease-[cubic-bezier(0.16,1,0.3,1)]';
 
