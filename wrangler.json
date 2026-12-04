@@ -1,0 +1,10 @@
+{
+  "name": "fumadocs-demo",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "fumadocs.hamur.dev",
+      "custom_domain": true
+    }
+  ]
+}

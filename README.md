@@ -1,0 +1,74 @@
+<h1 align="center">Fumadocs on Hamur</h1>
+
+<p align="center">
+  The documentation site of <a href="https://www.fumadocs.dev">Fumadocs</a>, rebuilt on <a href="https://hamur.dev">Hamur</a> with React.
+</p>
+
+<p align="center">
+  <a href="https://fumadocs.hamur.dev"><b>Live demo</b></a> &nbsp;·&nbsp;
+  <a href="https://hamur.dev"><b>Hamur docs</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/fuma-nama/fumadocs/tree/dev/apps/docs"><b>Original</b></a>
+</p>
+
+This is not the official site: read the docs at [fumadocs.dev](https://www.fumadocs.dev). The demo has the same docs pages in English, Japanese and Traditional Chinese, with Twoslash, type tables, live previews, the OpenAPI, AsyncAPI and GraphQL pages and the search of the original. It runs on a Cloudflare Worker. Canonical URLs point to the original, and search engines are asked not to index the demo.
+
+## How it works
+
+Hamur has no React Server Components, and a Worker has no file system. So `build/` renders every docs page once, server components included, and writes the result as data to `.data/docs`: 1359 pages in about 11 seconds. What only runs in the browser stays a reference to a component of `app/components/registry.ts`, and `app/components/content.tsx` turns the data back into React elements. The build then prerenders the pages from that data. The search index is written the same way and loaded by `/api/search`.
+
+## Run
+
+```sh
+bun install
+bun run dev          # http://localhost:3000, compiles the docs the first time
+bun run content      # compile the docs again after a change in content/
+bun run build && bun run start
+```
+
+## Deploy
+
+```sh
+bunx hamur build --mode cloudflare
+bunx wrangler deploy --config .output/wrangler.json
+```
+
+## From Next to Hamur
+
+| Fumadocs docs | This demo |
+|---|---|
+| `next.config.ts`, its redirects | `hamur.config.ts`, `routeRules` |
+| `app/[lang]/layout.tsx`, `app/provider.tsx` | `app/app.tsx`, `app/components/provider.tsx` |
+| `proxy.ts`, which hides the default language | two routes of one page: `pages/docs` and `pages/[lang=locale]/docs` |
+| `docs/layout.tsx`, which reads the page tree | `app/layouts/docs.tsx`, its data from `docs.load.ts` |
+| `docs/[[...slug]]/page.tsx`, `generateMetadata` | `[[...slug]].tsx`, with `load` and `head` in `[[...slug]].load.ts` |
+| `generateStaticParams` | the `prerender:routes` hook in `modules/docs.ts` |
+| server components in MDX | rendered by `build/` |
+| `'use client'` components in MDX | `app/components/registry.ts` |
+| `fumadocs-mdx/next` | `fumadocs-mdx/bun`, in `build/preload.ts` |
+| `app/api/search/route.ts` | `server/search.ts` |
+| `next/font/google` | `@hamur/fonts` |
+| `next/image`, image imports | `app/components/image.tsx`, `import image from "./image.png?meta"` |
+| `next/dynamic` | `app/lib/dynamic.tsx` |
+| `@tailwindcss/postcss` | `@hamur/tailwind` |
+
+`modules/compat.ts` holds the workarounds for Hamur 0.0.2.
+
+## Differences
+
+- A banner says that this is a demo.
+- Page feedback is not sent anywhere, and the form says so.
+- Images are served as they are, without resizing.
+
+## Where the files come from
+
+Content, components and styles come from `apps/docs` of [fuma-nama/fumadocs](https://github.com/fuma-nama/fumadocs) at commit `bb44e15`. Some pages include files from elsewhere in that repository, and only those files are copied:
+
+| Here | There |
+|---|---|
+| `examples/docs` | `apps/docs` |
+| `examples/*`, the others | `examples/*` |
+| `content/last-modified.json` | the dates of the Git history |
+
+## License
+
+[MIT](LICENSE), copyright of the original authors.

@@ -1,0 +1,69 @@
+import fonts from "@hamur/fonts"
+import tailwind from "@hamur/tailwind"
+import { defineConfig } from "hamur"
+import { defaultFramework, frameworks } from "#app/lib/framework.ts"
+import { frameworkPages } from "./build/remark-framework-links.ts"
+import compat from "./modules/compat.ts"
+import docs from "./modules/docs.ts"
+
+const storyInstallation = {
+  redirect: { to: `/docs/${defaultFramework}/integrations/story#installation`, status: 308 },
+}
+
+export default defineConfig({
+  framework: "react",
+  site: { url: "https://fumadocs.hamur.dev", name: "Fumadocs on Hamur", env: "production" },
+  modules: [docs, tailwind, compat, fonts],
+  fonts: {
+    defaults: { subsets: ["latin"] },
+    families: [
+      { name: "Geist", provider: "google", weights: ["100 900"], preload: true },
+      { name: "JetBrains Mono", provider: "google", weights: ["100 800"], preload: true },
+    ],
+  },
+  routeRules: {
+    // the pages are those of https://www.fumadocs.dev, which search engines should list instead
+    "/**": { noindex: true },
+    "/en": { redirect: "/" },
+    ...Object.fromEntries(
+      ["docs", "blog", "showcase", "changelog"].flatMap((page) => [
+        [`/en/${page}`, { redirect: `/${page}` }],
+        [`/en/${page}/**`, { redirect: `/${page}/**` }],
+      ]),
+    ),
+    // the pages of each framework became one page per framework
+    ...Object.fromEntries(
+      frameworks.flatMap(({ value }) =>
+        ["manual-installation", "internationalization"].map((page) => [
+          `/docs/${page}/${value}`,
+          { redirect: { to: `/docs/${value}/${page}`, status: 308 } },
+        ]),
+      ),
+    ),
+    "/docs/integrations/story/next": storyInstallation,
+    "/docs/integrations/story/vite": storyInstallation,
+    ...Object.fromEntries(
+      [...frameworkPages].flatMap((page) => [
+        [`/docs/${page}`, { redirect: `/docs/${defaultFramework}/${page}` }],
+        [`/docs/${page}/**`, { redirect: `/docs/${defaultFramework}/${page}/**` }],
+      ]),
+    ),
+  },
+  $env: {
+    cloudflare: {
+      preset: "cloudflare",
+    },
+  },
+  app: {
+    head: {
+      titleTemplate: "%s | Fumadocs",
+      meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#0A0A0A", media: "(prefers-color-scheme: dark)" },
+        { name: "theme-color", content: "#fff", media: "(prefers-color-scheme: light)" },
+        { property: "og:site_name", content: "Fumadocs" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    },
+  },
+})
