@@ -58,10 +58,11 @@ const items = [
 
 type Language = ReturnType<typeof languageOf>
 
-/** the page tree, pages outside the docs do not have it */
-function useTree(language: Language) {
+/** the page tree once the dialog opens, pages outside the docs do not have it */
+function useTree(language: Language, open: boolean) {
   const [tree, setTree] = useState<Root>()
   useEffect(() => {
+    if (!open) return
     let active = true
     void getTree({ language }).then((data) => {
       if (active) setTree(toNode(data.tree) as unknown as Root)
@@ -69,7 +70,7 @@ function useTree(language: Language) {
     return () => {
       active = false
     }
-  }, [language])
+  }, [language, open])
   return tree
 }
 
@@ -81,7 +82,7 @@ export default function CustomSearchDialog(props: SharedProps) {
   const framework = isFramework(slug[0]) ? slug[0] : defaultFramework
   // see the tags of `app/api/search/route.ts`
   const search = useFetchSearch({ locale: lang, tag: tag ? `${tag}/${framework}` : framework })
-  const full = useTree(languageOf({ lang }))
+  const full = useTree(languageOf({ lang }), props.open)
   const router = useRouter()
   const searchMap = useMemo(() => {
     const map = new Map<string, Item>()
