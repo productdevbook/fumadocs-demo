@@ -69,7 +69,7 @@ bunx wrangler deploy --config .output/wrangler.json
 - Page feedback is not sent anywhere, and the form says so.
 - The AI chat calls no model and answers that it is off. The MCP server has the tools to list, read and search pages.
 - `/api/proxy` of the OpenAPI playground only sends requests over https to the two servers in `scalar.yaml`, without cookies and redirects.
-- Images are served as they are, without resizing. The screenshots of the showcase are stored as WebP, at most 960 px wide.
+- Images are served as they are, without resizing. The screenshots of the showcase, at most 960 px wide, and two large images of the blog are stored as WebP.
 - The changelog is a snapshot of the newest 1000 releases, `content/changelog.json`, not a call to GitHub.
 - The contributors on the landing page are a list in `content/contributors.json`, not a call to GitHub.
 

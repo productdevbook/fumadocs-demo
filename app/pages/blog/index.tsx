@@ -5,7 +5,7 @@ import { TagsIcon } from "lucide-react"
 import { BlogCards } from "#app/components/blog/index.tsx"
 import { Image } from "#app/components/image.tsx"
 import type { BlogIndexData } from "#app/lib/blog.ts"
-import BannerImage from "../../assets/blog-banner.png?meta"
+import BannerImage from "../../assets/blog-banner.webp?meta"
 
 export const meta = { layout: "home" } satisfies PageMeta
 
