@@ -28,6 +28,14 @@ export default defineConfig({
       },
     ],
   },
+  build: {
+    // fold small chunks into their importers, the landing page loaded over 200 of them
+    minChunkSize: 16384,
+    // the textures of the landing page are files, in its CSS they would hold back the first paint
+    assetsInlineLimit: 0,
+    // the smaller stylesheets come with the page, a request for each would hold back the first paint
+    inlineStyles: 8192,
+  },
   routeRules: {
     // the pages are those of https://www.fumadocs.dev, which search engines should list instead
     "/**": { noindex: true },

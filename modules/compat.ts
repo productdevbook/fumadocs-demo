@@ -27,6 +27,24 @@ export default defineModule({
         code.replace(/@supports \(color: color-mix\(in lab, red, red\)\) \{([^{}]*)\}/g, "$1"),
     })
     addTransform({
+      name: "css-fonts",
+      target: "client",
+      filter: { id: /\/katex\.min\.css$/ },
+      // hamur 0.0.2 makes a file only of a `url()` that starts with `./`, and writes the others into the CSS
+      transform: (code) => code.replaceAll("url(fonts/", "url(./fonts/"),
+    })
+    addTransform({
+      name: "hydrate-transition",
+      target: "client",
+      filter: { id: /@hamur\/adapter-react\/.*\/runtime\/client\.[jt]s$/ },
+      // hamur 0.0.2 hydrates a page in one task. React pauses for the browser only in a transition, as Next does it
+      transform: (code) =>
+        `import { startTransition as hydrateLater } from "react"\n${code.replace(
+          /\broot = hydrateRoot\((.*)\)$/m,
+          "hydrateLater(() => { root = hydrateRoot($1) })",
+        )}`,
+    })
+    addTransform({
       name: "wasm-module",
       target: "server",
       filter: { id: /@pierre\/highlights\/dist\/workerd\.js$/ },

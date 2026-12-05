@@ -9,6 +9,7 @@ import {
 } from "hamur/pipeline"
 import { defineServer } from "hamur/server"
 import { markdown } from "./markdown.ts"
+import { scriptPriority } from "./priority.ts"
 
 export { blogFeed, getBlog, getBlogPost, getBlogTag, getBlogTest, getChangelog } from "./blog.ts"
 export { chat } from "./chat.ts"
@@ -22,6 +23,7 @@ export { searchDocs } from "./search.ts"
 export { getStoryDemo } from "./story.ts"
 
 export default defineServer({
+  plugins: [scriptPriority],
   fetch: pipeline(
     markdown,
     staticFiles(),
