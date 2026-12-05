@@ -179,7 +179,7 @@ export async function Hero() {
               </span>
               <span className={cn(text.readout, "text-ink-muted")}>frameworks</span>
             </p>
-            <ul className={cn(text.readout, "grid gap-y-0.5 text-ink-muted")}>
+            <ul className={cn(text.readout, "grid gap-y-2 text-ink-muted")}>
               {frameworks.map((item) => (
                 <li key={item.href}>
                   <Link

@@ -363,7 +363,7 @@ export function SearchKey() {
       <Plate>
         <Search aria-hidden strokeWidth={2} className="size-3.5 shrink-0" />
         Search the docs
-        <kbd className="flex gap-[0.5ch] font-[inherit] opacity-60">
+        <kbd className="flex gap-[0.5ch] font-[inherit] opacity-85">
           {hotKey.map((key, i) => (
             <span key={i}>{key.display}</span>
           ))}
