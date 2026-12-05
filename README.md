@@ -61,7 +61,7 @@ bunx wrangler deploy --config .output/wrangler.json
 | `next/dynamic` | `app/lib/dynamic.tsx` |
 | `@tailwindcss/postcss` | `@hamur/tailwind` |
 
-`modules/compat.ts` holds the workarounds for Hamur 0.0.2.
+`modules/compat.ts` holds two workarounds for Bun's CSS output.
 
 ## Differences
 
