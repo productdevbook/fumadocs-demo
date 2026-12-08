@@ -61,8 +61,6 @@ bunx wrangler deploy --config .output/wrangler.json
 | `next/dynamic` | `app/lib/dynamic.tsx` |
 | `@tailwindcss/postcss` | `@hamur/tailwind` |
 
-`modules/compat.ts` holds two workarounds for Bun's CSS output.
-
 ## Differences
 
 - A banner says that this is a demo.
