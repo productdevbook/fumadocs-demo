@@ -4,7 +4,6 @@ import { defineConfig } from "hamur"
 import { defaultFramework, frameworks } from "#app/lib/framework.ts"
 import { siteUrl } from "#app/lib/site.ts"
 import { frameworkPages } from "./build/remark-framework-links.ts"
-import compat from "./modules/compat.ts"
 import docs from "./modules/docs.ts"
 
 const storyInstallation = {
@@ -14,7 +13,7 @@ const storyInstallation = {
 export default defineConfig({
   framework: "react",
   site: { url: siteUrl, name: "Fumadocs on Hamur", env: "production" },
-  modules: [docs, tailwind, compat, fonts],
+  modules: [docs, tailwind, fonts],
   fonts: {
     defaults: { subsets: ["latin"] },
     families: [
