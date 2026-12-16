@@ -11,23 +11,27 @@ const storyInstallation = {
   redirect: { to: `/docs/${defaultFramework}/integrations/story#installation`, status: 308 },
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   framework: "react",
   site: { url: siteUrl, name: "Fumadocs on Hamur", env: "production" },
-  modules: [docs, tailwind, compat, fonts],
-  fonts: {
-    defaults: { subsets: ["latin"] },
-    families: [
-      { name: "Geist", provider: "google", weights: ["100 900"], preload: true },
-      { name: "JetBrains Mono", provider: "google", weights: ["100 800"], preload: true },
-      {
-        name: "Noto Serif Display",
-        provider: "google",
-        weights: [600],
-        styles: ["normal", "italic"],
-      },
-    ],
-  },
+  use: [
+    docs(),
+    tailwind(),
+    compat(),
+    fonts({
+      defaults: { subsets: ["latin"] },
+      families: [
+        { name: "Geist", provider: "google", weights: ["100 900"], preload: true },
+        { name: "JetBrains Mono", provider: "google", weights: ["100 800"], preload: true },
+        {
+          name: "Noto Serif Display",
+          provider: "google",
+          weights: [600],
+          styles: ["normal", "italic"],
+        },
+      ],
+    }),
+  ],
   build: {
     // fold small chunks into their importers, the landing page loaded over 200 of them
     minChunkSize: 16384,
@@ -87,11 +91,6 @@ export default defineConfig({
       "!/*.txt",
     ],
   },
-  $env: {
-    cloudflare: {
-      preset: "cloudflare",
-    },
-  },
   app: {
     head: {
       titleTemplate: "%s | Fumadocs",
@@ -104,4 +103,5 @@ export default defineConfig({
       ],
     },
   },
-})
+  ...(mode === "cloudflare" ? { preset: "cloudflare" } : {}),
+}))
