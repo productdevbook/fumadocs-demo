@@ -11,9 +11,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    var(--face) calc(var(--seat-x) * -1px) calc(var(--seat-y) * -1px) / calc(var(--face-w) * 1px)
-    calc(var(--face-h) * 1px) no-repeat;
+  background: var(--face) calc(var(--seat-x) * -1px) calc(var(--seat-y) * -1px) /
+    calc(var(--face-w) * 1px) calc(var(--face-h) * 1px) no-repeat;
   mix-blend-mode: multiply;
 }
 

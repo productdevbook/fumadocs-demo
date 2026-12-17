@@ -336,11 +336,11 @@
   background-clip: padding-box;
   box-shadow:
     inset calc(0.3 * var(--mm)) calc(0.3 * var(--mm)) calc(0.4 * var(--mm)) calc(-0.1 * var(--mm))
-    var(--rim),
+      var(--rim),
     inset calc(-0.25 * var(--mm)) calc(-0.25 * var(--mm)) calc(0.45 * var(--mm))
-    rgb(var(--shade) / 0.4),
+      rgb(var(--shade) / 0.4),
     inset calc(-0.6 * var(--mm)) calc(-0.6 * var(--mm)) calc(1.4 * var(--mm))
-    rgb(var(--shade) / 0.1);
+      rgb(var(--shade) / 0.1);
 }
 
 .stage-layer {
