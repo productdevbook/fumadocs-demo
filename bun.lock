@@ -14,10 +14,10 @@
         "@fumadocs/language": "0.2.21",
         "@fumadocs/story": "1.5.5",
         "@fumari/sponsors": "0.1.4",
-        "@hamur/adapter-react": "0.3.0",
-        "@hamur/fonts": "0.3.0",
-        "@hamur/fumadocs": "0.3.0",
-        "@hamur/tailwind": "0.3.0",
+        "@hamur/adapter-react": "0.3.2",
+        "@hamur/fonts": "0.3.2",
+        "@hamur/fumadocs": "0.3.2",
+        "@hamur/tailwind": "0.3.2",
         "@pierre/highlights": "0.5.0",
         "ai": "7.0.169",
         "class-variance-authority": "0.7.1",
@@ -29,7 +29,7 @@
         "fumadocs-twoslash": "4.0.5",
         "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.10",
         "graphql": "17.1.0",
-        "hamur": "0.3.0",
+        "hamur": "0.3.2",
         "katex": "0.19.1",
         "lucide-react": "1.71.0",
         "motion": "14.12.0",
@@ -283,13 +283,13 @@
 
     "@fumari/stf": ["@fumari/stf@1.1.2", "", { "peerDependencies": { "@types/react": "*", "react": "^19.2.0", "react-dom": "^19.2.0" }, "optionalPeers": ["@types/react"] }, "sha512-8PuvETmnMRJjof6BJLFNJBKq9at6Ar1oJWRkedSJ0K/GJ73QPHVSZqTkgXh3hb6uXkQhbbWkv+5WD0Fh50YUGA=="],
 
-    "@hamur/adapter-react": ["@hamur/adapter-react@0.3.0", "", { "peerDependencies": { "hamur": "0.3.0", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-NfvtwqRMYOY49/VKDHj7HcLlQtq4R5gyceqhkZ6Qe7dgzK7gwFMfbGKlw1btRgOOgNnxFP3blH703XRegyilCw=="],
+    "@hamur/adapter-react": ["@hamur/adapter-react@0.3.2", "", { "peerDependencies": { "hamur": "0.3.2", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-9B/qicGkmWzol6/LbjesX4wD81c1MYsp/N+F/2uM10eQR+30ipdQeCCqFfHzokRIYQveqfhOqQ/Z0TZuknBH5w=="],
 
-    "@hamur/fonts": ["@hamur/fonts@0.3.0", "", { "peerDependencies": { "hamur": "0.3.0" } }, "sha512-GFY4A6iEek6Rdbx85bAh8UBjTF557bU6H0MUbn2nyV47QjBQQkOFTlAPRSEKc4ZnnicVMvYkRF+RFv5WOHb78g=="],
+    "@hamur/fonts": ["@hamur/fonts@0.3.2", "", { "peerDependencies": { "hamur": "0.3.2" } }, "sha512-tdY8hmfllsz0LwWMwx/G3P2S0UFZ3gVBf1tZRSjRABHjnLMsx5AbHbqzLc5kOVwLOs5IlH+0k7sOubNgHNzd3Q=="],
 
-    "@hamur/fumadocs": ["@hamur/fumadocs@0.3.0", "", { "peerDependencies": { "@hamur/adapter-react": "0.3.0", "fumadocs-core": "^16.19.8", "react": "^19.3.1" } }, "sha512-1I13QZZEc9dV1e2z+/rEVgvwoajKI0Dyj/WYtdzRLVrkandBdJOnUre29tYMdOlf2q2eJa1DPnvadNsrPpOu3Q=="],
+    "@hamur/fumadocs": ["@hamur/fumadocs@0.3.2", "", { "peerDependencies": { "@hamur/adapter-react": "0.3.2", "fumadocs-core": "^16.19.8", "react": "^19.3.1" } }, "sha512-v6IdmHKwwAx7ScVP1IYVpncQe/tovPa0ss2QQvMl2d8jvatYCSDnhH5RTd+DpudobiYscKTyC7QMKfuvoa9T/w=="],
 
-    "@hamur/tailwind": ["@hamur/tailwind@0.3.0", "", { "peerDependencies": { "@tailwindcss/node": "^4.3.5", "@tailwindcss/oxide": "^4.3.5", "hamur": "0.3.0", "tailwindcss": "^4.3.5" } }, "sha512-5w78yoFyEWDvD0AfrXvGKtfHip7GxGFOYsisS1YhTaxe77fYno+zDQQk4syndxNomdHinDsHz46iwdpetBYtig=="],
+    "@hamur/tailwind": ["@hamur/tailwind@0.3.2", "", { "peerDependencies": { "@tailwindcss/node": "^4.3.5", "@tailwindcss/oxide": "^4.3.5", "hamur": "0.3.2", "tailwindcss": "^4.3.5" } }, "sha512-s3J3FaFnP8l7Kg0h+M562z5nDb6LQezw36H3pQudbISJ8BnyQT4u6FV1BFh5DMJqmY76XLVI7hn0HMH2puPCUg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
@@ -859,7 +859,7 @@
 
     "graphql": ["graphql@17.1.0", "", {}, "sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ=="],
 
-    "hamur": ["hamur@0.3.0", "", { "peerDependencies": { "@mdx-js/mdx": "^3.1.1" }, "optionalPeers": ["@mdx-js/mdx"], "bin": { "hamur": "bin/hamur.ts" } }, "sha512-wstXlJpB2hxSOYNVMUT393VJW7XVb9MnaD7XHpt4p4xWZB0D7dC36xaq+VA+yOdtekymAvEh6WW8D15SOCBCWg=="],
+    "hamur": ["hamur@0.3.2", "", { "peerDependencies": { "@mdx-js/mdx": "^3.1.1" }, "optionalPeers": ["@mdx-js/mdx"], "bin": { "hamur": "bin/hamur.ts" } }, "sha512-QozLuo7iKdWPqsNu/RCKGArbE31CRXtncw6cMy0/OwIGJIXleZlhWVnIcC0c4h/FMy0awxGaDoyaEuwRNwtNEA=="],
 
     "has-symbols": ["has-symbols@1.1.0", "", {}, "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ=="],
 
