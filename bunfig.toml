@@ -1,0 +1,20 @@
+[fmt]
+printWidth = 100
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = false
+ignorePatterns = [
+  ".hamur/",
+  ".output/",
+  ".data/",
+  ".wrangler/",
+  "*.svg",
+  "*.md",
+  "*.yaml",
+  "public/",
+  "content/",
+  "examples/",
+  "graphql-examples/",
+  "store.graphql",
+]

@@ -158,7 +158,7 @@ async function loadFeatures(): Promise<Feature[]> {
   const feed = rss(posts).split("\n")
   const channel = feed
     .slice(feed.indexOf("<channel>"))
-    .filter((line) => !/^<lastBuildDate>/.test(line))
+    .filter((line) => !line.startsWith("<lastBuildDate>"))
   const og = docsPage("/docs/next/integrations/og")
   const Table = tables.entries[0].body
   // from the app's root, like the collection's `dir`

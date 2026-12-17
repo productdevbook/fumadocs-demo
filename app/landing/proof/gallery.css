@@ -58,7 +58,7 @@
 .gallery-at.gallery-label {
   box-shadow:
     inset calc(0.3 * var(--mm)) calc(0.3 * var(--mm)) calc(0.4 * var(--mm)) calc(-0.1 * var(--mm))
-    var(--rim),
+      var(--rim),
     inset calc(-0.25 * var(--mm)) calc(-0.25 * var(--mm)) calc(0.45 * var(--mm))
-    rgb(var(--shade) / 0.4);
+      rgb(var(--shade) / 0.4);
 }

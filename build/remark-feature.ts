@@ -33,8 +33,7 @@ import { inFramework } from "./remark-framework-links"
 
 /** the Markdown of a source range, a function renders code like expressions of `props` */
 type Replacement =
-  | string
-  | ((s: { expression: (code: string, fallback: string) => string }) => string)
+  string | ((s: { expression: (code: string, fallback: string) => string }) => string)
 
 declare module "satteri" {
   interface DataMap {

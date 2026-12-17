@@ -33,8 +33,8 @@ export async function Write() {
     return row(
       copy.write,
       `\`${page.info.path}\`:`,
-      md`${<pre data-lang="mdx">{source}</pre>}`,
-      md`${<pre data-lang="txt">{`${error.file}:${error.line}:${error.column} - error ${error.tsc}: ${error.message}`}</pre>}`,
+      md`${(<pre data-lang="mdx">{source}</pre>)}`,
+      md`${(<pre data-lang="txt">{`${error.file}:${error.line}:${error.column} - error ${error.tsc}: ${error.message}`}</pre>)}`,
     )
 
   const gutter = String(error.code.length).length + 1
