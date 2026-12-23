@@ -45,8 +45,8 @@ bunx wrangler deploy --config .output/wrangler.json
 | `(home)/blog`, `(home)/changelog` | `pages/blog`, `pages/changelog`, their data from `build/blog-pages.tsx` and `build/changelog-pages.tsx` |
 | `blog/rss.xml/route.ts` | `blogFeed` in `server/blog.ts`, prerendered |
 | CSS modules | plain CSS with prefixed names and a map of them, `app/landing/ui/stage.classes.ts` |
-| `docs/layout.tsx`, which reads the page tree | `app/layouts/docs.tsx`, its data from `docs.load.ts` |
-| `docs/[[...slug]]/page.tsx`, `generateMetadata` | `[[...slug]].tsx`, with `load` and `head` in `[[...slug]].load.ts` |
+| `docs/layout.tsx`, which reads the page tree | `app/layouts/docs.tsx`, with the tree in its `reads` |
+| `docs/[[...slug]]/page.tsx`, `generateMetadata` | `[[...slug]].tsx`, with `reads`, and `useHead` in `app/components/docs-page.tsx` |
 | `generateStaticParams` | the `prerender:routes` hook in `modules/docs.ts` |
 | server components in MDX | rendered by `build/` |
 | `'use client'` components in MDX | `app/components/registry.ts` |

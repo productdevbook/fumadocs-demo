@@ -1,16 +1,20 @@
-import { useData } from "@hamur/adapter-react"
+import { read, useData, useHead } from "@hamur/adapter-react"
 import Link from "fumadocs-core/link"
 import type { PageMeta } from "hamur/app"
 import { TagsIcon } from "lucide-react"
 import { BlogCards } from "#app/components/blog/index.tsx"
 import { Image } from "#app/components/image.tsx"
-import type { BlogIndexData } from "#app/lib/blog.ts"
 import BannerImage from "../../assets/blog-banner.webp?meta"
+import { getBlog } from "#server"
+import { blogHead } from "#app/lib/blog.ts"
 
 export const meta = { layout: "home" } satisfies PageMeta
 
+export const reads = { blog: read(getBlog) }
+
 export default function Page() {
-  const { posts } = useData<BlogIndexData>()
+  const { posts } = useData(reads).blog
+  useHead(blogHead({ description: "Latest announcements of Fumadocs.", path: "/blog" }))
 
   return (
     <div className="mx-auto w-full max-w-page px-4 pb-12 md:py-12">

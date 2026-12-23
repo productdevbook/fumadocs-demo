@@ -1,20 +1,9 @@
 import type { HeadInput } from "hamur/app"
-import { getPage } from "#server"
 import type { PageData } from "./content.ts"
 import { i18n } from "./i18n.ts"
-import { languageOf } from "./params.ts"
 import { getImageUrl, siteUrl } from "./site.ts"
 
 const original = "https://www.fumadocs.dev"
-
-interface Params {
-  lang?: unknown
-  slug?: string[]
-}
-
-export function loadPage(params: Params) {
-  return getPage({ language: languageOf(params), slug: params.slug ?? [] })
-}
 
 /** canonical URLs are those of the original page */
 export function pageHead(page: PageData): HeadInput {

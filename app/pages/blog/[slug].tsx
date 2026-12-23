@@ -1,4 +1,4 @@
-import { useData } from "@hamur/adapter-react"
+import { param, read, useData, useHead } from "@hamur/adapter-react"
 import type { TOCItemType } from "fumadocs-core/toc"
 import type { PageMeta } from "hamur/app"
 import { useMemo } from "react"
@@ -15,12 +15,23 @@ import {
   BlogTitle,
 } from "#app/components/blog/index.tsx"
 import { toNode } from "#app/components/content.tsx"
-import type { BlogPostPageData } from "#app/lib/blog.ts"
+import { getBlogPost } from "#server"
+import { blogHead } from "#app/lib/blog.ts"
 
 export const meta = { layout: "home" } satisfies PageMeta
 
+export const reads = { page: read(getBlogPost, { slug: param("slug") }) }
+
 export default function Page() {
-  const { post, newer, older, toc, body } = useData<BlogPostPageData>()
+  const { post, newer, older, ogImage, toc, body } = useData(reads).page
+  useHead(
+    blogHead({
+      title: post.title,
+      description: post.description ?? "The library for building documentation sites",
+      path: post.url,
+      image: ogImage,
+    }),
+  )
   const content = useMemo(
     () => ({ toc: toNode(toc) as unknown as TOCItemType[], body: toNode(body) }),
     [toc, body],

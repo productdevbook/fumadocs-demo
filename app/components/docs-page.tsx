@@ -1,5 +1,5 @@
 import { SponsorsMarquee } from "@fumari/sponsors/client"
-import { useData, useHead } from "@hamur/adapter-react"
+import { useHead } from "@hamur/adapter-react"
 import Link from "fumadocs-core/link"
 import type { TOCItemType } from "fumadocs-core/toc"
 import { buttonVariants } from "fumadocs-ui/components/ui/button"
@@ -12,6 +12,7 @@ import {
 } from "fumadocs-ui/layouts/spacious/page"
 import { type ComponentType, useMemo } from "react"
 import type { DocsPageData, PageData } from "#app/lib/content.ts"
+import { pageHead } from "#app/lib/docs.ts"
 import { owner, repo } from "#app/lib/github.ts"
 import { AsyncAPIPage, GraphQLPage, OpenAPIPage } from "./api/index.ts"
 import { toNode } from "./content.tsx"
@@ -20,8 +21,8 @@ import { Feedback, FeedbackText } from "./feedback/client.tsx"
 const apiPages = { openapi: OpenAPIPage, asyncapi: AsyncAPIPage, graphql: GraphQLPage }
 const tableOfContent = { footer: <SponsorsMarquee /> }
 
-export function DocsPage() {
-  const page = useData<PageData>()
+export function DocsPage({ page }: { page: PageData }) {
+  useHead(pageHead(page))
   if (page.type === "docs") return <ContentPage key={page.url} page={page} />
 
   const ApiPage = apiPages[page.type] as ComponentType<Record<string, unknown>>

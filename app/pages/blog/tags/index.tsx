@@ -1,4 +1,4 @@
-import { useData } from "@hamur/adapter-react"
+import { read, useData, useHead } from "@hamur/adapter-react"
 import type { PageMeta } from "hamur/app"
 import {
   BlogBackLink,
@@ -7,12 +7,22 @@ import {
   BlogTagCards,
   BlogTitle,
 } from "#app/components/blog/index.tsx"
-import type { BlogIndexData } from "#app/lib/blog.ts"
+import { getBlog } from "#server"
+import { blogHead } from "#app/lib/blog.ts"
 
 export const meta = { layout: "home" } satisfies PageMeta
 
+export const reads = { blog: read(getBlog) }
+
 export default function Page() {
-  const { tags } = useData<BlogIndexData>()
+  const { tags } = useData(reads).blog
+  useHead(
+    blogHead({
+      title: "Blog Tags",
+      description: "All tags of Fumadocs Blog",
+      path: "/blog/tags",
+    }),
+  )
 
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-4 px-4 py-12">

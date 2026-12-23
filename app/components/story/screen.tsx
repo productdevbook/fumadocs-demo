@@ -1,7 +1,6 @@
-import { useData } from "@hamur/adapter-react"
 import type { ComponentType, ReactNode } from "react"
 import { useTopLinks } from "#app/landing/generate/top-links.ts"
-import type { ApiPageData } from "#app/lib/content.ts"
+import type { PageData } from "#app/lib/content.ts"
 
 interface ScreenProps {
   title?: string
@@ -23,8 +22,8 @@ export function Screen({ title, docs, children }: ScreenProps) {
 }
 
 /** an API page of the docs as a screen */
-export function DemoPage({ Component }: { Component: ComponentType<any> }) {
-  const page = useData<ApiPageData>()
+export function DemoPage({ page, Component }: { page: PageData; Component: ComponentType<any> }) {
+  if (page.type === "docs") return null
   return (
     <Screen title={page.title} docs={page.url}>
       <Component {...page.props} />
