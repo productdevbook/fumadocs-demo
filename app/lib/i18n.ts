@@ -6,3 +6,5 @@ export const i18n = defineI18n({
   defaultLanguage: "en",
   hideLocale: "default-locale",
 })
+
+export type Language = (typeof i18n.languages)[number]

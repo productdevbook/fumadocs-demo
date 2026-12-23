@@ -1,6 +1,4 @@
-import { i18n } from "./i18n.ts"
-
-type Language = (typeof i18n.languages)[number]
+import { i18n, type Language } from "./i18n.ts"
 
 /** the language of route params, pages of the default language have none */
 export function languageOf(params: { lang?: unknown }): Language {
